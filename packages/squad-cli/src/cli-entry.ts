@@ -92,10 +92,10 @@ process.on('SIGTERM', () => _handleTopLevelSignal('SIGTERM'));
 
 import { FSStorageProvider } from '@bradygaster/squad-sdk';
 import path from 'node:path';
-import { fatal, SquadError } from './cli/core/errors.js';
-import { BOLD, RESET, DIM, RED, GREEN, YELLOW } from './cli/core/output.js';
-import { runInit } from './cli/core/init.js';
 import { runCost } from './cli/commands/cost.js';
+import { fatal, SquadError } from './cli/core/errors.js';
+import { runInit } from './cli/core/init.js';
+import { BOLD, DIM, GREEN, RED, RESET, YELLOW } from './cli/core/output.js';
 import { getPackageVersion } from './cli/core/version.js';
 
 // Lazy-load squad-sdk to avoid triggering @github/copilot-sdk import on Node 24+
@@ -264,6 +264,7 @@ async function main(): Promise<void> {
     console.log(`  ${BOLD}--global${RESET}       Use personal (global) squad path (for init, upgrade)`);
     console.log(`  ${BOLD}--economy${RESET}      Activate economy mode for this session (cheaper models)`);
     console.log(`  ${BOLD}--team-root${RESET}    Override team root path for resolution`);
+    console.log(`  ${BOLD}--state-backend <backend>${RESET}  State backend for persistence (worktree | git-notes | orphan). Priority: CLI > config.json > default. Falls back to worktree on failure.`);
     console.log(`\nInstallation:`);
     console.log(`  npm install --save-dev @bradygaster/squad-cli`);
     console.log(`\nInsider channel:`);
