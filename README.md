@@ -479,4 +479,29 @@ The SDK provides programmatic control over agent orchestration — custom tools,
 - [Extensibility guide](docs/src/content/docs/guide/extensibility.md)
 - [Samples](samples/README.md) — eight working examples from beginner to advanced
 
+## State Backends
+
+State backends control how Squad persists team state (e.g., agent histories, decisions, and configurations) across Git operations like branch switching. This prevents state pollution in diffs and ensures persistence without disrupting your working tree.
+
+### Why State Backends?
+- **Persistence Across Branches:** State survives `git checkout` or `git switch` without manual copying.
+- **No Diff Pollution:** State is stored outside the working directory, avoiding accidental commits or conflicts.
+- **Git-Native Storage:** Uses Git's object model for reliability and portability.
+
+### Available Backends
+- **`worktree`** (default): Stores state directly in `.squad/` within the working tree. Simple but vulnerable to branch switches.
+- **`git-notes`**: Persists state as JSON in a Git notes ref (`refs/notes/squad`). Survives branches but may conflict if notes are edited externally.
+- **`orphan`**: Uses an isolated orphan branch (`squad-state`) for state. Fully isolated history, easy to prune, but requires Git operations.
+
+### Configuration
+- **Via Config File:** Set `stateBackend` in `.squad/config.json` (e.g., `{"stateBackend": "git-notes"}`).
+- **Via CLI Flag:** Use `--state-backend <worktree|git-notes|orphan>` to override per command.
+
+### Priority and Fallback
+1. CLI flag (highest priority).
+2. `.squad/config.json`.
+3. Default: `worktree`.
+
+If the chosen backend fails (e.g., due to Git issues), Squad falls back to `worktree` with a warning and continues operation.
+
 For SDK installation: `npm install @bradygaster/squad-sdk`
